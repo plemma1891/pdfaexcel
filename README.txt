@@ -1,0 +1,1 @@
+Poner primero el pdf de la lista personal y luego el de la competencia para comparar.

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extractor de Precios</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Extractor de Artículos y Precios</h1>
+            <p>Sube la lista de precios en PDF para procesarla y descargarla estructurada en Excel.</p>
+        </header>
+
+        <div class="drop-zone" id="dropZone">
+            <span class="drop-zone__prompt">Arrastra tu archivo PDF aquí o haz clic para buscar</span>
+            <input type="file" name="pdfFile" id="pdfInput" accept=".pdf" class="drop-zone__input">
+        </div>
+
+        <div id="statusMessage" class="status-message hidden"></div>
+
+        <section id="resultSection" class="result-section hidden">
+            <div class="action-bar">
+                <h2>Vista previa de los datos ({ <span id="rowCount">0</span> } artículos)</h2>
+                <button id="downloadBtn" class="btn-download">Descargar Excel (.xlsx)</button>
+            </div>
+            
+            <div class="table-container">
+                <table id="previewTable">
+                    <thead>
+                        <tr>
+                            <th>Categoría</th>
+                            <th>ID Artículo</th>
+                            <th>Descripción / Producto</th>
+                            <th>EAN</th>
+                            <th>Unidad</th>
+                            <th>Precio Unitario</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
